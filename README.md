@@ -98,14 +98,14 @@ Run the following in the top directory of this repository.
 go build
 ```
 
-The following is the script to generate 64 bit executables and zip files for Mac, Linux, Windows.
+The following is the script to generate 64 bit executables for Mac, Linux, Windows, and zip files for Linux and Windows.
 
 ```
 # Mac64
 GOOS=darwin GOARCH=amd64 go build -o out/mac64/magicpod-api-client.amd64
 GOOS=darwin GOARCH=arm64 go build -o out/mac64/magicpod-api-client.arm64
 lipo -create -output out/mac64/magicpod-api-client out/mac64/magicpod-api-client.amd64 out/mac64/magicpod-api-client.arm64
-zip -jq out/magicpod-api-client.zip out/mac64/magicpod-api-client
+# Zip it after code-signing. See "Code-signing and Notarization of macOS binary" below.
 
 # Linux64
 GOOS=linux GOARCH=amd64 go build -o out/linux64/magicpod-api-client
@@ -162,6 +162,6 @@ xcrun notarytool submit out/mac64_magicpod-api-client.zip --apple-id <Apple ID> 
 
 ### References
 
-- [Apple: Sign in to apps with your Apple ID using app-specific passwords](https://support.apple.com/en-us/HT204397)
+- [Apple: Sign in to apps with your Apple Account using app-specific passwords](https://support.apple.com/en-us/HT204397)
 - [Apple: Code Signing Tasks](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html)
-- [Apple: Upload your app to the notarization service](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow#3087734)
+- [Apple: Upload your app to the notarization service](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow#Upload-your-app-to-the-notarization-service)
